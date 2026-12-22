@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>桌上曲棍球 × AI</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="board">
+    <div class="scorebar">
+      <div class="side you"><span class="dot"></span><span id="youName">你</span><b id="scoreYou">0</b></div>
+      <div class="clockbox"><div class="clock" id="clock">5:00</div><div class="pace" id="pace"></div></div>
+      <div class="side opp"><b id="scoreOpp">0</b><span id="oppName">強陪練</span><span class="dot"></span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="table" aria-label="桌上曲棍球桌面"></canvas>
+      <div class="overlay" id="overlay"><div id="overlayText"></div></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </section>
+  <aside class="panel">
+    <h1>桌上曲棍球 <small>× AI</small></h1>
+    <p class="hint">移動滑鼠（手機用手指拖）控制下方藍色的擊球器，把球打進上方的球門。
+      「陪練」是用規則寫好的電腦對手。打完一局可以下載回放，用 <a href="replay.html">回放頁</a> 播放。</p>
+    <label>玩家名字（只存在你的瀏覽器裡，不會傳出去）
+      <input id="player" type="text" maxlength="12" placeholder="例如：小明" autocomplete="off">
+    </label>
+    <div class="buttons" id="tabs">
+      <button id="tabTest" hidden>組員測試</button>
+      <button id="tabFree" class="on">自由對戰</button>
+      <button id="tabLevels">闖關模式</button>
+    </div>
+    <div id="testBox" class="stack" hidden>
+      <p class="hint">和練完的 AI（反應 0.2 秒）打正式規則：先進 7 球，最多 5 分鐘。每人至少 5 局，<b>輸贏都算</b>，打到一半請不要離開。想先練習，按「自由對戰」，練習不算。</p>
+      <p class="hint"><b id="testInfo"></b></p>
+      <button id="btnSend" class="primary" hidden>傳送測試結果</button>
+      <p class="hint" id="sendInfo" hidden></p>
+    </div>
+    <div id="levelBox" class="stack" hidden>
+      <p class="hint">每一關的 AI 都用<b>同樣的方法訓練，只是練的時間不同</b>：第 1 關還沒開始學，最後一關已經練完。先進 3 球就過關（5 分鐘到了，領先也算），打開下一關。</p>
+      <div id="levelGrid"></div>
+      <div id="levelInfo" class="hint"></div>
+    </div>
+    <div id="freeBox" class="stack">
+    <label>下方（藍）
+      <select id="bottom">
+        <option value="human" selected>你（滑鼠／手指）</option>
+        <option value="weak">弱陪練</option>
+        <option value="medium">中陪練</option>
+        <option value="strong">強陪練</option>
+        <option value="turtle">鐵桶陪練</option>
+        <option value="rush">猛攻陪練</option>
+        <option value="bank">反彈陪練</option>
+      </select>
+    </label>
+    <label>上方（紅）
+      <select id="opponent">
+        <option value="weak">弱陪練（反應慢、常打偏、比較慢）</option>
+        <option value="medium">中陪練（反應 0.2 秒、會打偏，像真人）</option>
+        <option value="strong" selected>強陪練（沒有反應時間、不會失誤）</option>
+        <option value="turtle">鐵桶陪練（死守球門，球慢下來才出擊）</option>
+        <option value="rush">猛攻陪練（站得前面，一有機會就打）</option>
+        <option value="bank">反彈陪練（專打左右牆反彈）</option>
+      </select>
+    </label>
+    <label>比賽長度
+      <select id="mode">
+        <option value="7">正式：先進 7 球（5 分鐘）</option>
+        <option value="3">快速示範：先進 3 球</option>
+      </select>
+    </label>
+    </div>
+    <div class="buttons">
+      <button id="btnStart" class="primary">開始</button>
+      <button id="btnRestart">重新開始</button>
+    </div>
+    <div hidden><div id="tune"><div id="sliders"></div><button id="btnTuneReset"></button><p id="tuneCode"></p></div></div>
+    <div hidden><div id="hitlogBox"><p id="hitlogText"></p><p id="gamelogText"></p></div></div>
+    <details>
+      <summary>規則</summary>
+      <ul>
+        <li>球的中心越過球門線就算進球；被進球的一方發球。</li>
+        <li>球停在同一個半場超過 7 秒，換對方發球。</li>
+        <li>擊球器不能越過中線。你的擊球器跟著滑鼠走；電腦（陪練、之後的 AI）有最高速度和加速度限制。</li>
+        <li>按 P 暫停／繼續，按 R 重新開始。</li>
+      </ul>
+    </details>
+    <p class="foot">第 9 組 人工智慧概論期末報告｜「上方（紅）」選單最下面可以選 AI 當對手：「AI（正式）」是練好的版本，「闖關的 AI」是同樣的方法練到一半的樣子</p>
+  </aside>
+</main>
+<script>window.AH_PUBLIC = true;</script>
+<script src="js/ah_data.js"></script>
+<script src="js/params.js"></script>
+<script src="js/game.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/models.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/nn.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/app.js"></script>
+<script src="js/challenge.js"></script>
+</body>
+</html>

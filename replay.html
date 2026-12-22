@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌上曲棍球 · 回放</title>
+<style>
+  body { font-family: "Microsoft JhengHei", system-ui, sans-serif; margin: 0; background: #f4f6f9; color: #1f2d3d; }
+  header { padding: 10px 16px; background: #1f3a5f; color: #fff; }
+  header h1 { font-size: 18px; margin: 0; display: inline; }
+  main { display: flex; gap: 16px; padding: 12px 16px; flex-wrap: wrap; }
+  #drop { border: 2px dashed #8aa; border-radius: 8px; padding: 8px; text-align: center; margin-bottom: 8px; max-width: 340px; }
+  canvas { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px #0002; touch-action: none; }
+  .bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid #9ab; background: #fff; cursor: pointer; }
+  #side { min-width: 260px; max-width: 360px; }
+  #goals li { cursor: pointer; } #goals li:hover { text-decoration: underline; }
+  #info { font-size: 14px; } small { color: #5b6b7a; }
+</style>
+</head>
+<body>
+<header><h1>桌上曲棍球 · 回放</h1> <small style="color:#cde">把回放檔（.json）拖進來，或按「打開回放」</small></header>
+<main>
+  <div>
+    <div id="drop">把回放檔拖到這裡　<button id="open">打開回放…</button><input type="file" id="file" accept=".json" hidden></div>
+    <canvas id="cv" width="320" height="600"></canvas>
+    <div class="bar" style="max-width:340px">
+      <button id="b_start" title="開頭（Home）">⏮</button>
+      <button id="b_pgoal" title="上一個進球（[）">[ 進球</button>
+      <button id="b_prev" title="後退一步（←）">◀</button>
+      <button id="b_play" title="播放／暫停（空白鍵）">▶ 播放</button>
+      <button id="b_next" title="前進一步（→）">▶</button>
+      <button id="b_ngoal" title="下一個進球（]）">進球 ]</button>
+      <button id="b_end" title="結尾（End）">⏭</button>
+      <label>速度 <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+      <label><input type="checkbox" id="trail" checked>球的拖尾</label>
+    </div>
+    <input type="range" id="seek" min="0" max="0" value="0" style="width:320px">
+  </div>
+  <div id="side">
+    <div id="info">還沒有打開回放。</div>
+    <h3>進球</h3>
+    <ol id="goals"></ol>
+    <small>快捷鍵：空白鍵 播放／暫停、← → 一步、[ ] 上／下一個進球、Home／End 開頭／結尾。</small>
+  </div>
+</main>
+<script src="js/ah_data.js"></script>
+<script src="js/params.js"></script>
+<script src="js/game.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/replay_view.js"></script>
+</body>
+</html>

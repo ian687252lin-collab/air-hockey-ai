@@ -1,0 +1,82 @@
+:root {
+  --bg: #0f1420;
+  --panel: #171e2e;
+  --line: #2a3550;
+  --text: #e6ebf5;
+  --muted: #93a0bb;
+  --you: #3b9cff;
+  --opp: #ff5a6e;
+  --puck: #f4f6fb;
+  --accent: #ffc94a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+.layout { display: flex; gap: 20px; justify-content: center; align-items: flex-start;
+  min-height: 100%; padding: 16px; }
+.board { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scorebar { display: flex; align-items: center; justify-content: space-between; width: 100%;
+  font-size: 18px; gap: 12px; }
+.side { display: flex; align-items: center; gap: 8px; }
+.side b { font-size: 28px; min-width: 1.2em; text-align: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.you .dot { background: var(--you); }
+.opp .dot { background: var(--opp); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 20px; }
+.clockbox { text-align: center; line-height: 1.1; }
+.pace { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.canvas-wrap { position: relative; touch-action: none; }   /* 手指在桌面上拖時不要捲動頁面（包含「點一下開始」那層） */
+canvas { display: block; border-radius: 18px; touch-action: none; cursor: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .45); }
+.overlay { position: absolute; inset: 0; touch-action: none; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 14, 22, .62); border-radius: 18px; text-align: center; font-size: 22px;
+  line-height: 1.6; padding: 20px; }
+.overlay.hidden { display: none; }
+.overlay small { color: var(--muted); font-size: 15px; }
+.toast { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: 30px; font-weight: bold; color: var(--accent); pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .8); opacity: 0; transition: opacity .25s; white-space: nowrap; }
+.toast.show { opacity: 1; }
+.panel { width: 300px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.panel h1 { margin: 0; font-size: 22px; }
+.panel h1 small { color: var(--accent); }
+.hint, .foot { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.6; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+select, button { font: inherit; font-size: 15px; color: var(--text); background: #0f1626;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+button { cursor: pointer; }
+button.primary { background: var(--you); border-color: var(--you); color: #fff; font-weight: bold; }
+.buttons { display: flex; gap: 10px; }
+.buttons button { flex: 1; }
+details { font-size: 14px; color: var(--muted); }
+details ul { padding-left: 18px; margin: 8px 0 0; line-height: 1.6; }
+@media (max-width: 760px) {
+  .layout { flex-direction: column; align-items: center; padding: 8px; gap: 10px; }
+  .panel { width: 100%; max-width: 520px; }
+}
+.tune-row { gap: 2px; margin-top: 10px; }
+.tune-row b { color: var(--text); }
+.tune-row small { color: var(--muted); }
+.tune-row input[type=range] { width: 100%; accent-color: var(--you); }
+#tuneCode { margin-top: 10px; color: var(--accent); }
+[hidden] { display: none !important; }
+.panel a { color: var(--you); }
+.side { flex: 1 1 0; min-width: 0; }
+.side.opp { justify-content: flex-end; }
+.side.you { justify-content: flex-start; }
+#youName, #oppName { overflow-wrap: anywhere; }
+#youName { flex: 0 1 auto; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+#player { font: inherit; font-size: 15px; color: var(--text); background: #0f1626;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#tabs button.on { background: #24324f; border-color: var(--you); font-weight: bold; }
+#levelGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#levelGrid button { padding: 8px 0 6px; line-height: 1.25; font-size: 18px; font-weight: bold; }
+#levelGrid button small { display: block; font-size: 12px; font-weight: normal; color: var(--muted); }
+#levelGrid button.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#levelGrid button.done { background: #16351f; }
+#levelGrid button:disabled { opacity: .4; cursor: not-allowed; }
+#levelInfo b { color: var(--text); }
+.overlay .btn { margin-top: 8px; }
+.overlay .btn.primary { background: var(--you); border-color: var(--you); color: #fff; font-weight: bold; }
